@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict cut excludes vertices on the upper boundary. The size-one cone contains only the color-zero origin. The auxiliary size-zero domain is empty.",
+      "clause": "cone",
+      "conclusion": "The list contains exactly the manuscript triples satisfying the strict boundary cut, with each vertex listed once.",
+      "definitions": "The two colors and coordinates below the size are enumerated, then filtered by the strict inequality. This is the finite cone of Section Two, subsection Two.",
+      "dependencies": "Section Two, subsection One gives the coordinate conventions. Subsection Two defines the finite cone and its size.",
+      "hypotheses": "Every use of the count in the series has positive size. The size restriction belongs to the cone definition.",
+      "nonvacuity": "Every positive cone contains the seed. The strict inequality and nonnegative color and coordinates ensure neither coordinate can reach the size.",
+      "quantifiers": "The cone is defined for each positive integer size. Its color and two coordinates are bound by the finite enumeration.",
+      "scope_and_credit": "Cloitre defines the finite cones that supply the growth counts in his representation of the density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reverse addition excludes a negative predecessor in either coordinate. Edges to vertices outside the cone are absent from the induced graph.",
+      "clause": "adjacency",
+      "conclusion": "The symmetric Boolean relation implements the three manuscript offsets and their reverse edges inside the finite cone.",
+      "definitions": "The predicate tests equal coordinates or a unit reverse shift in exactly one coordinate, and then symmetrizes the relation.",
+      "dependencies": "Section Two, subsection One lists the integer-lattice offsets. Subsection Two fixes the locations in the cone.",
+      "hypotheses": "The update draws both endpoints from the domain. The adjacency predicate enforces opposite colors for each orientation.",
+      "nonvacuity": "The seed and its same-coordinate neighbor of the other color are adjacent when both are present, for example at size two.",
+      "quantifiers": "The three allowed offsets describe the neighbors of every color-zero vertex, restricted to endpoints in the cone.",
+      "scope_and_credit": "Cloitre supplies this honeycomb model. His introduction credits Omar E. Pol with the V-toothpick construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero proposals leave an intact target untouched. Two or three block it permanently. Once the frontier empties the count stays fixed.",
+      "clause": "births",
+      "conclusion": "The accumulator counts every birth including the seed. Evaluation of the birth polynomial at one counts the same births once each.",
+      "definitions": "The seed starts as touched and in the frontier. Any positive count marks a vertex touched, and exactly one proposal places it in the new frontier.",
+      "dependencies": "Definition Three specifies the proposal rule. Remark Four gives the finite time bound, and Section Two, subsection Two specifies the seed and its birth polynomial.",
+      "hypotheses": "The finite process uses the fixed cone and fixed seed with the simultaneous proposal rule of Definition Three.",
+      "nonvacuity": "Every positive cone begins with one birth. A chain of nonempty frontiers uses distinct vertices, so the number of vertices bounds all rounds needed for births.",
+      "quantifiers": "For each round, the update counts proposals to each intact vertex from the complete immediately preceding birth frontier.",
+      "scope_and_credit": "Cloitre's rule is implemented by counting births directly. The needed observable is the mass, given by evaluation at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first exponent is one, so the first term compares cones of sizes two and one and uses denominator four. Every denominator is positive.",
+      "clause": "series",
+      "conclusion": "Equation Twenty-Five yields the density of Theorem Twenty-Four. Lean embeds both counts into the reals before taking their difference.",
+      "definitions": "The density is five sixths minus one sixth times a series. Its term subtracts the mass of the cone one size below the power of two from the mass of the cone at that power, then divides by the corresponding power of four.",
+      "dependencies": "Theorem Twenty-Four and the start of the proof of Theorem Twenty-Five justify the evaluation and give Equation Twenty-Five.",
+      "hypotheses": "The published estimate for the differences proves absolute convergence of this specified series.",
+      "nonvacuity": "Dividing the paper's bound, of order the squared index times the power of two, by the corresponding power of four gives an absolutely summable bound.",
+      "quantifiers": "The paper sums over positive integer exponents. Lean shifts its natural index by one in each occurrence.",
+      "scope_and_credit": "Cloitre proved the displayed cone-mass identity in the proof of Theorem Twenty-Five, which also gives a faster series with a geometric error bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The type of the witness includes all rational numbers, with no extra sign restriction or bound on denominators.",
+      "clause": "rationality",
+      "conclusion": "A rational representative proves the positive assertion. The negation of the target asserts irrationality of the density.",
+      "definitions": "The equality uses the standard embedding of the rationals into the reals and the unique density fixed by the series.",
+      "dependencies": "This assertion uses Equation Twenty-Five and the usual rational-to-real embedding. Its source is Section Nine, page thirty.",
+      "hypotheses": "The proposition has no additional premises. It concerns the one fixed constant from the V-toothpick growth.",
+      "nonvacuity": "The real density is specified by a convergent series identified in the paper. Its exact rational representability remains the question.",
+      "quantifiers": "The sole outer quantifier is existential over rational numbers. The real density is specified by the preceding definitions.",
+      "scope_and_credit": "Cloitre explicitly raises rationality in the same sentence as algebraicity and transcendence. This entry covers the rationality clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest sampled cone has size one. The finite update yields a total count and the paper's convergence result applies to the specified series.",
+      "clause": "assumptions",
+      "conclusion": "The fixed definitions lead directly to the rationality assertion for the prescribed real constant.",
+      "definitions": "The cone growth and real series are fixed by the statement and yield a single real density.",
+      "dependencies": "The local target fixes the model and uses Mathlib for lists, number types, coercion and real summation.",
+      "hypotheses": "The manuscript explicitly gives no additional hypotheses. Lean states the existential proposition with no antecedent.",
+      "nonvacuity": "The concrete seed, prescribed finite counts and convergent series specify a real value whose rationality is in question.",
+      "quantifiers": "The only outer witness is rational. The sizes, time steps, coordinates and series index are bound within the fixed definitions.",
+      "scope_and_credit": "The absence of further assumptions reflects Cloitre's original question about one fixed density.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cc5a9e5022ce8d7ba29abad54ae7345a5e6a4875f7cf08452e5aa90afbad438a",
+  "repository": "lean4human/L4H-20261211-091600-84C7-CloitreVToothpickDensityRationality",
+  "reviewer_operation": "site-review-pGmhowi3sN8NhDpQrOtwPivVhK_sK8LUHCYeaPWsQ9M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Nine on page thirty explicitly asks about rationality of the density. The frozen manuscript includes the positive cone sizes, the induced honeycomb edges, the seed, the synchronous proposal rule, the birth totals, the absolutely convergent series, and the rational witness in the reals. The matched clauses cover those definitions and the complete rationality question, which has no additional hypotheses. The other arithmetic and kernel questions have separate source coordinates.",
+  "source_digest": "d20b0c79907dbede0ac27757dd375fc55c4f2654f5ff04fe2df142f1954edb7e",
+  "target_id": "proposition"
+}
