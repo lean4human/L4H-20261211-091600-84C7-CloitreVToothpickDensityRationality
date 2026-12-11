@@ -24,6 +24,30 @@
           "value": "问题要求判定 V 型牙签构造中二幂尺度菱形的密度是否恰好是有理数。"
         }
       },
+      "review": {
+        "boundary_cases": "The induced cone excludes negative-coordinate neighbors. At size one only the seed is born. The first summand compares sizes two and one. Once the frontier is empty, the count ceases to change.",
+        "correspondence": {
+          "conclusion": "The target asserts existence of a rational number whose standard image in the reals equals the density specified by the series.",
+          "correspondence": "The finite natural-coordinate enumeration gives exactly the cone induced from the integer lattice. The finite update counts the births, and the shifted natural index gives the series in Equation Twenty-Five.",
+          "definitions": "The manuscript fixes the honeycomb edges, cone, seed and synchronous first-touch dynamics from Section Two. Equation Twenty-Five specifies the density by a series of differences of cone birth totals.",
+          "hypotheses": "The rationality proposition has no external premises. The positive cone sizes and series indices belong to the definitions specifying one real constant.",
+          "reviewer": "site-review-pGmhowi3sN8NhDpQrOtwPivVhK_sK8LUHCYeaPWsQ9M",
+          "scope": "Benoît Cloitre explicitly posed rationality. The other arithmetic question about algebraicity over the rationals and the question about kernel prefix corrections have separate scopes.",
+          "source_statement": "Section Nine on page thirty explicitly lists rationality of the density constant as unknown. Theorem Twenty-Four identifies that real constant as the limit of normalized dyadic diamond masses."
+        },
+        "dependencies": "The model follows Section Two. Theorem Twenty-Four identifies the density, and Equation Twenty-Five in the proof of Theorem Twenty-Five gives its defining series. The Lean target imports Mathlib.",
+        "domains": "The ambient honeycomb has integer coordinates and two colors. The cone uses nonnegative coordinates and positive integer sizes. Counts are natural numbers, the series is real, and the proposed witness is rational.",
+        "evidence": {
+          "audit_sha256": "12e4b4eb99badcda6e0fbcdcd4c7b600182bbef8a9d257a5fc7274eff41f9dee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cc5a9e5022ce8d7ba29abad54ae7345a5e6a4875f7cf08452e5aa90afbad438a"
+        },
+        "nonvacuity": "The published estimates ensure absolute convergence to the fixed real density. The existence of a rational representative of that exact value is the proposition to be decided.",
+        "preparer": "site-publication-49b367cb993e91679401b9ded1a2f4a79754e588",
+        "reviewer": "site-review-pGmhowi3sN8NhDpQrOtwPivVhK_sK8LUHCYeaPWsQ9M",
+        "source_sha256": "d20b0c79907dbede0ac27757dd375fc55c4f2654f5ff04fe2df142f1954edb7e",
+        "target_digest": "57cb1501ae31d1fae862cf0ba349adf29be34aec5292b25b300a20e6a5fb9f68"
+      },
       "source": {
         "authors": [
           "Benoît Cloitre"
@@ -34,7 +58,7 @@
         "revision": "49b367cb993e91679401b9ded1a2f4a79754e588",
         "sha256": "d20b0c79907dbede0ac27757dd375fc55c4f2654f5ff04fe2df142f1954edb7e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "57cb1501ae31d1fae862cf0ba349adf29be34aec5292b25b300a20e6a5fb9f68"
     }
   }
