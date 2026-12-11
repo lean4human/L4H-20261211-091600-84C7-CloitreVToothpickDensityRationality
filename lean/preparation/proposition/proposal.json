@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $r\\geq 1$, consider the finite cone\n$$\nK_r=\\{(p,x,y):p\\in\\{0,1\\},\\ x,y\\in\\mathbb{Z}_{\\geq 0},\\ 2x+y+p<r\\}.\n$$",
+      "id": "cone",
+      "lean_fragment": "  let coneMass : ℕ → ℕ := fun r =>\n    let domain : List Vertex :=\n      (List.range 2).flatMap (fun p =>\n        (List.range r).flatMap (fun x =>\n          ((List.range r).filter (fun y => decide (2 * x + y + p < r))).map\n            (fun y => (p, x, y))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A(x,y)=(0,x,y)$ and $B(x,y)=(1,x,y)$. In the honeycomb graph, the neighbors of $A(x,y)$ are $B(x,y)$, $B(x-1,y)$ and $B(x,y-1)$. Use the induced graph on $K_r$.",
+      "id": "adjacency",
+      "lean_fragment": "  let Vertex := ℕ × ℕ × ℕ\n  let aToB : Vertex → Vertex → Bool := fun a b =>\n    decide (a.1 = 0 ∧ b.1 = 1 ∧\n      ((a.2.1 = b.2.1 ∧ a.2.2 = b.2.2) ∨\n        (a.2.1 = b.2.1 + 1 ∧ a.2.2 = b.2.2) ∨\n        (a.2.1 = b.2.1 ∧ a.2.2 = b.2.2 + 1)))\n  let adjacent : Vertex → Vertex → Bool := fun u v => aToB u v || aToB v u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with $A(0,0)$ born at time zero and all other vertices intact. At each step, the vertices born at the preceding time simultaneously send one proposal to each neighbor in the cone. An intact vertex receiving exactly one proposal is born. An intact vertex receiving at least two is blocked. A born or blocked vertex ignores all later proposals. Let $c_r$ count all born vertices, including the seed, so $c_r=C_r(1)$ for the cone birth polynomial $C_r$.",
+      "id": "births",
+      "lean_fragment": "    let seed := domain.filter (fun v => decide (v = (0, 0, 0)))\n    let initial : List Vertex × List Vertex × ℕ := (seed, seed, seed.length)\n    let advance : (List Vertex × List Vertex × ℕ) → ℕ → (List Vertex × List Vertex × ℕ) :=\n      fun state _ =>\n        let touched := state.1\n        let frontier := state.2.1\n        let proposals : List (Vertex × ℕ) :=\n          (domain.filter (fun v => !(touched.contains v))).filterMap (fun v =>\n            let count := (frontier.filter (fun u => adjacent u v)).length\n            if count = 0 then none else some (v, count))\n        let nextBorn := (proposals.filter (fun event => decide (event.2 = 1))).map Prod.fst\n        (touched ++ proposals.map Prod.fst, nextBorn, state.2.2 + nextBorn.length)\n    ((List.range domain.length).foldl advance initial).2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equation Twenty-Five gives the density constant by the absolutely convergent series\n$$\n\\kappa=\\frac56-\\frac16\\sum_{k=1}^{\\infty}\\frac{c_{2^k}-c_{2^k-1}}{4^k}.\n$$",
+      "id": "series",
+      "lean_fragment": "  let density : ℝ :=\n    5 / 6 - (1 / 6) * tsum (fun k : ℕ =>\n      ((coneMass (2 ^ (k + 1)) : ℝ) - (coneMass (2 ^ (k + 1) - 1) : ℝ)) /\n        (4 : ℝ) ^ (k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a rational number $q\\in\\mathbb{Q}$ whose image in $\\mathbb{R}$ equals $\\kappa$?",
+      "id": "rationality",
+      "lean_fragment": "  ∃ q : ℚ, (q : ℝ) = density",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The honeycomb graph, finite cone growth and real series are fixed as in the statement. The question has no additional hypotheses.",
+      "id": "assumptions",
+      "lean_fragment": "        (4 : ℝ) ^ (k + 1))\n  ∃ q : ℚ, (q : ℝ) = density",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-49b367cb993e91679401b9ded1a2f4a79754e588",
+  "reading": {
+    "en": {
+      "contribution": "This entry defines the cone growth and the density series from the original paper and asks whether a rational number maps to that fixed real constant.",
+      "credit": "Benoît Cloitre posed the rationality question and proved the density identity used in this entry. Cloitre credits Omar E. Pol with introducing the V-toothpick construction.",
+      "motivation": "The V-toothpick construction has a computable leading density for its dyadic diamonds. The convergent formulas and certified decimal digits leave open whether this particular real constant is rational.",
+      "statement": "For each integer $r\\geq 1$, consider the finite cone\n$$\nK_r=\\{(p,x,y):p\\in\\{0,1\\},\\ x,y\\in\\mathbb{Z}_{\\geq 0},\\ 2x+y+p<r\\}.\n$$\nWrite $A(x,y)=(0,x,y)$ and $B(x,y)=(1,x,y)$. In the honeycomb graph, the neighbors of $A(x,y)$ are $B(x,y)$, $B(x-1,y)$ and $B(x,y-1)$. Use the induced graph on $K_r$.\n\nStart with $A(0,0)$ born at time zero and all other vertices intact. At each step, the vertices born at the preceding time simultaneously send one proposal to each neighbor in the cone. An intact vertex receiving exactly one proposal is born. An intact vertex receiving at least two is blocked. A born or blocked vertex ignores all later proposals. Let $c_r$ count all born vertices, including the seed, so $c_r=C_r(1)$ for the cone birth polynomial $C_r$. Equation Twenty-Five gives the density constant by the absolutely convergent series\n$$\n\\kappa=\\frac56-\\frac16\\sum_{k=1}^{\\infty}\\frac{c_{2^k}-c_{2^k-1}}{4^k}.\n$$\nDoes there exist a rational number $q\\in\\mathbb{Q}$ whose image in $\\mathbb{R}$ equals $\\kappa$?",
+      "title": "Is Cloitre’s V-toothpick density constant rational?"
+    },
+    "zh": {
+      "contribution": "本题按原文定义有限锥中的同步生长和密度级数，并用有理数到实数的嵌入表述有理性子问。",
+      "credit": "贝努瓦·克卢瓦特提出密度常数的有理性问题，并证明了这里采用的密度恒等式。他在论文中将 V 型牙签构造的引入归功于奥马尔·波尔。",
+      "motivation": "V 型牙签构造在二幂尺度的菱形中有可计算的渐近密度。论文给出了收敛级数与经验证的十进制数位，并提出该常数是否有理的问题。",
+      "statement": "对每个整数 $r\\geq 1$，取有限锥\n$$\nK_r=\\{(p,x,y):p\\in\\{0,1\\},\\ x,y\\in\\mathbb{Z}_{\\geq 0},\\ 2x+y+p<r\\}.\n$$\n记 $A(x,y)=(0,x,y)$、$B(x,y)=(1,x,y)$。在蜂窝图中，$A(x,y)$ 的邻点为 $B(x,y)$、$B(x-1,y)$ 和 $B(x,y-1)$。在 $K_r$ 上取诱导子图。\n\n时刻零只有种子 $A(0,0)$ 出生，其余顶点均未被触及。每一步中，上一时刻出生的顶点同时向锥内各邻点发出一次提议。未被触及的顶点恰好收到一次提议就出生，收到至少两次就被阻塞。已出生或被阻塞的顶点忽略此后所有提议。记 $c_r$ 为出生顶点总数，计入种子。若 $C_r$ 是锥的出生多项式，则 $c_r=C_r(1)$。由公式二十五，密度常数由以下绝对收敛的级数给出：\n$$\n\\kappa=\\frac56-\\frac16\\sum_{k=1}^{\\infty}\\frac{c_{2^k}-c_{2^k-1}}{4^k}.\n$$\n是否存在有理数 $q\\in\\mathbb{Q}$，使它在 $\\mathbb{R}$ 中的像等于 $\\kappa$？",
+      "title": "Cloitre 的 V 型牙签密度常数是有理数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-091600-84C7-CloitreVToothpickDensityRationality",
+  "review_scope": {
+    "boundary_cases": "The induced cone excludes negative-coordinate neighbors. At size one only the seed is born. The first summand compares sizes two and one. Once the frontier is empty, the count ceases to change.",
+    "correspondence": {
+      "conclusion": "The target asserts existence of a rational number whose standard image in the reals equals the density specified by the series.",
+      "correspondence": "The finite natural-coordinate enumeration gives exactly the cone induced from the integer lattice. The finite update counts the births, and the shifted natural index gives the series in Equation Twenty-Five.",
+      "definitions": "The manuscript fixes the honeycomb edges, cone, seed and synchronous first-touch dynamics from Section Two. Equation Twenty-Five specifies the density by a series of differences of cone birth totals.",
+      "hypotheses": "The rationality proposition has no external premises. The positive cone sizes and series indices belong to the definitions specifying one real constant.",
+      "reviewer": "site-review-pGmhowi3sN8NhDpQrOtwPivVhK_sK8LUHCYeaPWsQ9M",
+      "scope": "Benoît Cloitre explicitly posed rationality. The other arithmetic question about algebraicity over the rationals and the question about kernel prefix corrections have separate scopes.",
+      "source_statement": "Section Nine on page thirty explicitly lists rationality of the density constant as unknown. Theorem Twenty-Four identifies that real constant as the limit of normalized dyadic diamond masses."
+    },
+    "dependencies": "The model follows Section Two. Theorem Twenty-Four identifies the density, and Equation Twenty-Five in the proof of Theorem Twenty-Five gives its defining series. The Lean target imports Mathlib.",
+    "domains": "The ambient honeycomb has integer coordinates and two colors. The cone uses nonnegative coordinates and positive integer sizes. Counts are natural numbers, the series is real, and the proposed witness is rational.",
+    "nonvacuity": "The published estimates ensure absolute convergence to the fixed real density. The existence of a rational representative of that exact value is the proposition to be decided.",
+    "preparer": "site-publication-49b367cb993e91679401b9ded1a2f4a79754e588",
+    "reviewer": "site-review-pGmhowi3sN8NhDpQrOtwPivVhK_sK8LUHCYeaPWsQ9M",
+    "source_sha256": "d20b0c79907dbede0ac27757dd375fc55c4f2654f5ff04fe2df142f1954edb7e",
+    "target_digest": "57cb1501ae31d1fae862cf0ba349adf29be34aec5292b25b300a20e6a5fb9f68"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoît Cloitre"
+    ],
+    "locator": "On the V-toothpick sequence, Section Nine, page thirty, the rationality clause of the paragraph beginning with the series of Theorem Twenty-Five.",
+    "path": "README.md",
+    "prior_credit": "Benoît Cloitre posed the rationality question and proved the density formula used here. His paper credits Omar E. Pol with introducing the V-toothpick construction.",
+    "revision": "49b367cb993e91679401b9ded1a2f4a79754e588",
+    "sha256": "d20b0c79907dbede0ac27757dd375fc55c4f2654f5ff04fe2df142f1954edb7e"
+  },
+  "source_digest": "d20b0c79907dbede0ac27757dd375fc55c4f2654f5ff04fe2df142f1954edb7e",
+  "sources": {
+    "README.md": {
+      "sha256": "d20b0c79907dbede0ac27757dd375fc55c4f2654f5ff04fe2df142f1954edb7e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Vertex := ℕ × ℕ × ℕ\n  let aToB : Vertex → Vertex → Bool := fun a b =>\n    decide (a.1 = 0 ∧ b.1 = 1 ∧\n      ((a.2.1 = b.2.1 ∧ a.2.2 = b.2.2) ∨\n        (a.2.1 = b.2.1 + 1 ∧ a.2.2 = b.2.2) ∨\n        (a.2.1 = b.2.1 ∧ a.2.2 = b.2.2 + 1)))\n  let adjacent : Vertex → Vertex → Bool := fun u v => aToB u v || aToB v u\n  let coneMass : ℕ → ℕ := fun r =>\n    let domain : List Vertex :=\n      (List.range 2).flatMap (fun p =>\n        (List.range r).flatMap (fun x =>\n          ((List.range r).filter (fun y => decide (2 * x + y + p < r))).map\n            (fun y => (p, x, y))))\n    let seed := domain.filter (fun v => decide (v = (0, 0, 0)))\n    let initial : List Vertex × List Vertex × ℕ := (seed, seed, seed.length)\n    let advance : (List Vertex × List Vertex × ℕ) → ℕ → (List Vertex × List Vertex × ℕ) :=\n      fun state _ =>\n        let touched := state.1\n        let frontier := state.2.1\n        let proposals : List (Vertex × ℕ) :=\n          (domain.filter (fun v => !(touched.contains v))).filterMap (fun v =>\n            let count := (frontier.filter (fun u => adjacent u v)).length\n            if count = 0 then none else some (v, count))\n        let nextBorn := (proposals.filter (fun event => decide (event.2 = 1))).map Prod.fst\n        (touched ++ proposals.map Prod.fst, nextBorn, state.2.2 + nextBorn.length)\n    ((List.range domain.length).foldl advance initial).2.2\n  let density : ℝ :=\n    5 / 6 - (1 / 6) * tsum (fun k : ℕ =>\n      ((coneMass (2 ^ (k + 1)) : ℝ) - (coneMass (2 ^ (k + 1) - 1) : ℝ)) /\n        (4 : ℝ) ^ (k + 1))\n  ∃ q : ℚ, (q : ℝ) = density\n",
+    "state": "preparing",
+    "target_digest": "57cb1501ae31d1fae862cf0ba349adf29be34aec5292b25b300a20e6a5fb9f68"
+  },
+  "target_id": "proposition"
+}
